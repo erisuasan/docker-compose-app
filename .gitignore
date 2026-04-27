@@ -1,0 +1,10 @@
+# Node.js
+node_modules/
+npm-debug.log
+
+# Docker
+# Opcional: No subas los datos locales de la DB si no quieres compartir tus pruebas
+db_data/
+
+# Entorno
+.env

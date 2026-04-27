@@ -1,0 +1,40 @@
+services:
+  # --- Base de Datos ---
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: alumno
+      MYSQL_DATABASE: mi_base_de_datos
+      MYSQL_USER: eric
+      MYSQL_PASSWORD: eric
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # --- Backend (API Node.js) ---
+  backend:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: eric
+      DB_NAME: mi_base_de_datos
+    command: sh -c "npm install mysql2 && node index.js"
+    depends_on:
+      - db
+
+  # --- Frontend (Adminer) ---
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:
